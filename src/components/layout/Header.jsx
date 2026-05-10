@@ -1,23 +1,44 @@
-import { Shield } from "lucide-react";
 import Link from "next/link";
 
 export default function Header() {
   return (
-    <header className="border-b border-gray-100 bg-white sticky top-0 z-40">
-      <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2" aria-label="Cyber Safety Hub home">
-          <div className="w-9 h-9 rounded-xl bg-teal flex items-center justify-center">
-            <Shield className="w-5 h-5 text-white" aria-hidden="true" />
-          </div>
-          <div>
-            <p className="text-[10px] font-semibold text-teal-dark tracking-wider">PARENT-FIRST</p>
-            <h1 className="text-base font-bold text-gray-800 leading-tight">Cyber Safety Hub</h1>
-          </div>
-        </Link>
-        <span className="hidden sm:inline-block text-xs font-semibold text-gray-600 bg-gray-50 px-3 py-1.5 rounded-full">
-          WIL · Group 18
-        </span>
-      </div>
+    <header
+      className="md:hidden sticky top-0 z-30 flex items-center justify-between"
+      style={{
+        height: 56,
+        padding: "0 16px",
+        background: "rgba(250,250,252,0.92)",
+        backdropFilter: "blur(12px)",
+        borderBottom: "1px solid var(--hairline)",
+      }}
+    >
+      <Link
+        href="/"
+        aria-label="Cyber Safety Hub home"
+        style={{ display: "inline-flex", alignItems: "center", gap: 10 }}
+      >
+        <div
+          style={{
+            width: 32, height: 32, borderRadius: 8, background: "var(--ink)",
+            display: "grid", placeItems: "center",
+          }}
+          aria-hidden="true"
+        >
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <path d="M16 6 a6 6 0 1 0 0 8 H10" stroke="white" strokeWidth="2.4" strokeLinecap="round" />
+          </svg>
+        </div>
+        <div style={{ fontSize: 14, fontWeight: 700, letterSpacing: "-0.01em" }}>
+          Cyber Safety Hub
+        </div>
+      </Link>
+      <span
+        className="pill pill-coral"
+        style={{ fontSize: 10, border: "1px solid var(--coral-200)" }}
+      >
+        <span style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--coral)" }} />
+        Prototype
+      </span>
     </header>
   );
 }

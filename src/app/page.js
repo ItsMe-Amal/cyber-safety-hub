@@ -1,135 +1,171 @@
 import Link from "next/link";
-import {
-  AlertTriangle,
-  Heart,
-  Lock,
-  Shield,
-  Smartphone,
-  Wifi,
-  ArrowRight,
-  Phone,
-} from "lucide-react";
+import { MODULES } from "@/data/modules";
+import CoralHero from "@/components/ui/CoralHero";
+import SimPreview from "@/components/ui/SimPreview";
+import Stat from "@/components/ui/Stat";
+import QuickIcon from "@/components/ui/QuickIcon";
+import ModuleCard from "@/components/ui/ModuleCard";
 
 const QUICK_ACTIONS = [
   {
-    href: "/modules/sextortion",
-    title: "Sextortion just happened",
-    subtitle: "First 30 minutes guide",
-    icon: AlertTriangle,
-    bg: "bg-coral",
+    href: "/modules/scams",
+    kind: "scam",
+    tint: "var(--coral)",
+    soft: "var(--coral-50)",
+    title: "I think we've been scammed",
+    body: "A fast triage: stop, capture, report — in this order.",
   },
   {
-    href: "/simulate",
-    title: "Practice spotting threats",
-    subtitle: "3 realistic simulations",
-    icon: Shield,
-    bg: "bg-teal",
+    href: "/conversations",
+    kind: "talk",
+    tint: "var(--cat-grooming)",
+    soft: "var(--cat-grooming-soft)",
+    title: "Start a safety conversation",
+    body: "Conversation cards designed by youth workers.",
+  },
+  {
+    href: "/privacy-guides",
+    kind: "lock",
+    tint: "var(--cat-privacy)",
+    soft: "var(--cat-privacy-soft)",
+    title: "Lock down privacy",
+    body: "Step-by-step walkthroughs for the apps you use.",
   },
   {
     href: "/plan",
-    title: "Build your family plan",
-    subtitle: "Downloadable PDF",
-    icon: Heart,
-    bg: "bg-teal-dark",
+    kind: "plan",
+    tint: "var(--teal)",
+    soft: "var(--teal-50)",
+    title: "Family Incident Plan",
+    body: "A one-page plan, ready before you need it.",
   },
-];
-
-const MODULE_PREVIEW = [
-  { slug: "scams", title: "Scams & Impersonation", icon: AlertTriangle, time: "15 min" },
-  { slug: "grooming", title: "Grooming Warning Signs", icon: Heart, time: "20 min" },
-  { slug: "sextortion", title: "Sextortion Response", icon: Shield, time: "12 min" },
-  { slug: "privacy-settings", title: "Privacy Settings", icon: Lock, time: "18 min" },
-  { slug: "device-protection", title: "Device Protection", icon: Smartphone, time: "10 min" },
-  { slug: "dns-router", title: "DNS & Wi-Fi Hygiene", icon: Wifi, time: "12 min" },
 ];
 
 export default function HomePage() {
   return (
-    <div className="max-w-6xl mx-auto px-4 py-6 md:py-12">
+    <div style={{ padding: "20px 16px 32px", maxWidth: 1100, margin: "0 auto" }}>
       {/* Hero */}
-      <section className="mb-10">
-        <p className="text-xs font-semibold text-teal-dark tracking-wider mb-2">
-          FOR AUSTRALIAN PARENTS & TEENS
-        </p>
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-800 leading-tight mb-3">
-          Keep your family safe from modern online threats.
-        </h2>
-        <p className="text-base text-gray-600 max-w-2xl mb-6">
-          Practical, plain-English guidance on scams, grooming, sextortion, privacy
-          settings, and home Wi-Fi safety. Built with Australian support services
-          like Kids Helpline and eSafety in every step.
-        </p>
-        <div className="flex flex-wrap gap-3">
-          <Link
-            href="/modules"
-            className="inline-flex items-center gap-2 bg-teal hover:bg-teal-dark text-white font-semibold px-5 py-3 rounded-xl transition-colors"
-          >
-            Start learning <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
-          <Link
-            href="/resources"
-            className="inline-flex items-center gap-2 bg-white border border-gray-200 hover:border-teal text-gray-800 font-semibold px-5 py-3 rounded-xl transition-colors"
-          >
-            <Phone className="w-4 h-4" aria-hidden="true" /> Emergency contacts
-          </Link>
-        </div>
-      </section>
-
-      {/* Quick actions */}
-      <section aria-labelledby="quick-actions-heading" className="mb-12">
-        <h3 id="quick-actions-heading" className="text-lg font-bold text-gray-800 mb-4">
-          What do you need right now?
-        </h3>
-        <div className="grid sm:grid-cols-3 gap-3">
-          {QUICK_ACTIONS.map(({ href, title, subtitle, icon: Icon, bg }) => (
-            <Link
-              key={href}
-              href={href}
-              className="group bg-white border border-gray-100 rounded-2xl p-5 hover:border-teal transition-colors"
+      <CoralHero style={{ padding: "28px 24px" }}>
+        <div className="md:grid md:grid-cols-[1.4fr_1fr] md:gap-10 md:items-center">
+          <div>
+            <div className="t-micro" style={{ opacity: 0.85, marginBottom: 12 }}>
+              FOR PARENTS · FOR TEENS
+            </div>
+            <h1
+              className="t-display-l md:!text-5xl"
+              style={{
+                color: "white", marginTop: 0, marginBottom: 12,
+                lineHeight: 1.05, maxWidth: 460,
+              }}
             >
-              <div className={`w-10 h-10 ${bg} rounded-xl flex items-center justify-center mb-3`}>
-                <Icon className="w-5 h-5 text-white" aria-hidden="true" />
-              </div>
-              <p className="font-semibold text-gray-800 mb-1">{title}</p>
-              <p className="text-sm text-gray-600 flex items-center gap-1">
-                {subtitle}
-                <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-              </p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Module preview */}
-      <section aria-labelledby="modules-heading">
-        <div className="flex items-baseline justify-between mb-4">
-          <h3 id="modules-heading" className="text-lg font-bold text-gray-800">
-            Learning modules
-          </h3>
-          <Link href="/modules" className="text-sm font-semibold text-teal-dark hover:underline">
-            View all
-          </Link>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {MODULE_PREVIEW.map(({ slug, title, icon: Icon, time }) => (
-            <Link
-              key={slug}
-              href={`/modules/${slug}`}
-              className="bg-white border border-gray-100 rounded-2xl p-5 hover:border-teal transition-colors"
+              Stay one step ahead of online threats.
+            </h1>
+            <p
+              style={{
+                margin: 0, opacity: 0.92, fontSize: 15, lineHeight: 1.55, maxWidth: 440,
+              }}
             >
-              <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-lg bg-teal-light flex items-center justify-center flex-shrink-0">
-                  <Icon className="w-4 h-4 text-teal-dark" aria-hidden="true" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="font-semibold text-gray-800 mb-0.5">{title}</p>
-                  <p className="text-xs text-gray-400">{time} read</p>
-                </div>
-              </div>
-            </Link>
-          ))}
+              Train your gut with real Australian scenarios. Build a family incident plan in two minutes. No score, no shame.
+            </p>
+            <div style={{ display: "flex", gap: 10, marginTop: 20, flexWrap: "wrap" }}>
+              <Link
+                href="/simulate"
+                className="btn"
+                style={{ background: "white", color: "var(--coral-600)", fontWeight: 700, textDecoration: "none" }}
+              >
+                Try a simulation
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                  <path d="M5 3 L9 7 L5 11" />
+                </svg>
+              </Link>
+              <Link
+                href="/modules"
+                className="btn"
+                style={{
+                  background: "rgba(255,255,255,0.18)", color: "white",
+                  border: "1px solid rgba(255,255,255,0.3)", textDecoration: "none",
+                }}
+              >
+                Browse modules
+              </Link>
+            </div>
+          </div>
+          <div className="hidden md:block">
+            <SimPreview />
+          </div>
         </div>
-      </section>
+      </CoralHero>
+
+      {/* Stat strip */}
+      <div
+        className="grid grid-cols-3 md:grid-cols-4"
+        style={{ gap: 8, marginTop: 16 }}
+      >
+        <Stat value="Free" label="Every Aussie household" />
+        <Stat value="11" label="Plain-English scenarios" />
+        <Stat value="6" label="Modules" />
+        <div className="hidden md:block">
+          <Stat value="AU" label="Built around local services" />
+        </div>
+      </div>
+
+      {/* If something just happened */}
+      <h2 className="t-h2" style={{ marginTop: 32, marginBottom: 14 }}>
+        If something just happened
+      </h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4" style={{ gap: 10 }}>
+        {QUICK_ACTIONS.map((q) => (
+          <Link
+            key={q.href}
+            href={q.href}
+            className="card card-hover"
+            style={{
+              padding: 14, display: "flex", gap: 14, alignItems: "center",
+              textDecoration: "none", color: "inherit",
+            }}
+          >
+            <QuickIcon kind={q.kind} color={q.tint} soft={q.soft} />
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ fontWeight: 700, fontSize: 14 }}>{q.title}</div>
+              <div style={{ color: "var(--ink-3)", fontSize: 12, marginTop: 2 }}>{q.body}</div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--ink-3)" strokeWidth="2" strokeLinecap="round">
+              <path d="M6 4 L10 8 L6 12" />
+            </svg>
+          </Link>
+        ))}
+      </div>
+
+      {/* Modules */}
+      <div
+        style={{
+          display: "flex", justifyContent: "space-between",
+          alignItems: "baseline", marginTop: 32, marginBottom: 14,
+        }}
+      >
+        <h2 className="t-h2" style={{ margin: 0 }}>Modules</h2>
+        <Link
+          href="/modules"
+          style={{ color: "var(--coral-600)", fontWeight: 600, fontSize: 14, textDecoration: "none" }}
+        >
+          See all 6 →
+        </Link>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3" style={{ gap: 12 }}>
+        {MODULES.map((m) => (
+          <ModuleCard key={m.id} m={m} />
+        ))}
+      </div>
+
+      <p
+        style={{
+          fontSize: 11, color: "var(--ink-3)", marginTop: 32, textAlign: "center",
+          lineHeight: 1.5,
+        }}
+      >
+        Reviewed by the project team · Based on eSafety Commissioner published guidance.<br />
+        Group 18 · 3821ICT WIL Project · Griffith University · Trimester 1 2026.
+      </p>
     </div>
   );
 }
