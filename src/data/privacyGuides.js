@@ -10,7 +10,7 @@ export const PRIVACY_GUIDES = [
       "Start with account privacy, then reduce stranger contact, tagging, story exposure, and visible activity. Ten quiet minutes here can prevent a lot of unwanted DMs later.",
     accent: "var(--cat-privacy)",
     soft: "var(--cat-privacy-soft)",
-    startStepIndex: 2,
+    startStepIndex: 0,
     note:
       'Settings menus shift from time to time. If something looks different, tap the search icon in Settings and search "Account privacy".',
     officialHelp: "Instagram Help Center — Privacy Settings & Information",
@@ -172,7 +172,7 @@ export const PRIVACY_GUIDES = [
       "Snapchat feels casual, but location, story visibility, and contact settings can expose more than families realise. Start with Ghost Mode, then lock down contact and discovery.",
     accent: "var(--cat-grooming)",
     soft: "var(--cat-grooming-soft)",
-    startStepIndex: 1,
+    startStepIndex: 0,
     note:
       "Snapchat changes wording occasionally. Look for Settings, then the App & Privacy or Who Can See sections.",
     officialHelp: "Snapchat Support — Privacy Settings",

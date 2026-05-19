@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { MODULES } from "@/data/modules";
 import CoralHero from "@/components/ui/CoralHero";
-import SimPreview from "@/components/ui/SimPreview";
 import Stat from "@/components/ui/Stat";
 import QuickIcon from "@/components/ui/QuickIcon";
 import ModuleCard from "@/components/ui/ModuleCard";
@@ -45,53 +44,48 @@ export default function HomePage() {
   return (
     <div style={{ padding: "20px 16px 32px", maxWidth: 1100, margin: "0 auto" }}>
       {/* Hero */}
-      <CoralHero style={{ padding: "28px 24px" }}>
-        <div className="md:grid md:grid-cols-[1.4fr_1fr] md:gap-10 md:items-center">
-          <div>
-            <div className="t-micro" style={{ opacity: 0.85, marginBottom: 12 }}>
-              FOR PARENTS · FOR TEENS
-            </div>
-            <h1
-              className="t-display-l md:!text-5xl"
-              style={{
-                color: "white", marginTop: 0, marginBottom: 12,
-                lineHeight: 1.05, maxWidth: 460,
-              }}
-            >
-              Stay one step ahead of online threats.
-            </h1>
-            <p
-              style={{
-                margin: 0, opacity: 0.92, fontSize: 15, lineHeight: 1.55, maxWidth: 440,
-              }}
-            >
-              Train your gut with real Australian scenarios. Build a family incident plan in two minutes. No score, no shame.
-            </p>
-            <div style={{ display: "flex", gap: 10, marginTop: 20, flexWrap: "wrap" }}>
-              <Link
-                href="/simulate"
-                className="btn"
-                style={{ background: "white", color: "var(--coral-600)", fontWeight: 700, textDecoration: "none" }}
-              >
-                Try a simulation
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
-                  <path d="M5 3 L9 7 L5 11" />
-                </svg>
-              </Link>
-              <Link
-                href="/modules"
-                className="btn"
-                style={{
-                  background: "rgba(255,255,255,0.18)", color: "white",
-                  border: "1px solid rgba(255,255,255,0.3)", textDecoration: "none",
-                }}
-              >
-                Browse modules
-              </Link>
-            </div>
+      <CoralHero style={{ padding: "32px 24px" }}>
+        <div style={{ maxWidth: 620 }}>
+          <div className="t-micro" style={{ opacity: 0.85, marginBottom: 12 }}>
+            FOR PARENTS · FOR TEENS
           </div>
-          <div className="hidden md:block">
-            <SimPreview />
+          <h1
+            className="t-display-l md:!text-5xl"
+            style={{
+              color: "white", marginTop: 0, marginBottom: 12,
+              lineHeight: 1.05, maxWidth: 520,
+            }}
+          >
+            Stay one step ahead of online threats.
+          </h1>
+          <p
+            style={{
+              margin: 0, opacity: 0.92, fontSize: 15, lineHeight: 1.55, maxWidth: 520,
+            }}
+          >
+            Train your gut with real Australian scenarios. Build a family incident plan in two minutes. No score, no shame.
+          </p>
+          <div style={{ display: "flex", gap: 10, marginTop: 20, flexWrap: "wrap" }}>
+            <Link
+              href="/simulate"
+              className="btn"
+              style={{ background: "white", color: "var(--coral-600)", fontWeight: 700, textDecoration: "none" }}
+            >
+              Try a simulation
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                <path d="M5 3 L9 7 L5 11" />
+              </svg>
+            </Link>
+            <Link
+              href="/modules"
+              className="btn"
+              style={{
+                background: "rgba(255,255,255,0.18)", color: "white",
+                border: "1px solid rgba(255,255,255,0.3)", textDecoration: "none",
+              }}
+            >
+              Browse modules
+            </Link>
           </div>
         </div>
       </CoralHero>
@@ -102,7 +96,7 @@ export default function HomePage() {
         style={{ gap: 8, marginTop: 16 }}
       >
         <Stat value="Free" label="Every Aussie household" />
-        <Stat value="11" label="Plain-English scenarios" />
+        <Stat value="8" label="Scenarios" />
         <Stat value="6" label="Modules" />
         <div className="hidden md:block">
           <Stat value="AU" label="Built around local services" />

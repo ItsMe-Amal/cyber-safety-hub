@@ -31,19 +31,18 @@ function LocalVideo({ video }) {
   );
 }
 
-export default function ModuleVideo({ video, accent = "var(--coral)" }) {
-  if (!video) return null;
-
+function VideoCard({ video, accent, headingId, videoNumber, totalVideos }) {
   const isYouTube = video.type === "youtube" && video.youtubeId;
   const detailsLabel = isYouTube ? "Read video focus points" : "Read video transcript";
+  const label = totalVideos > 1 ? `Short module video ${videoNumber} of ${totalVideos} · ${video.duration}` : `Short module video · ${video.duration}`;
 
   return (
-    <section className="card" aria-labelledby="module-video-heading" style={{ overflow: "hidden" }}>
+    <section className="card" aria-labelledby={headingId} style={{ overflow: "hidden" }}>
       <div style={{ padding: 16, borderBottom: "1px solid var(--hairline)" }}>
         <div className="t-micro" style={{ color: accent, marginBottom: 6 }}>
-          Short module video · {video.duration}
+          {label}
         </div>
-        <h2 id="module-video-heading" className="t-h3" style={{ margin: 0 }}>
+        <h2 id={headingId} className="t-h3" style={{ margin: 0 }}>
           {video.title}
         </h2>
         <p className="t-small" style={{ color: "var(--ink-2)", margin: "8px 0 0" }}>
@@ -71,7 +70,7 @@ export default function ModuleVideo({ video, accent = "var(--coral)" }) {
         }}
       >
         <p className="t-small" style={{ color: "var(--ink-2)", margin: 0 }}>
-          Embedded from YouTube so the project does not host a copied video file.
+          {isYouTube ? "Embedded from YouTube so the project does not host a copied video file." : "Hosted locally by the Cyber Safety Hub project."}
         </p>
         {video.externalUrl ? (
           <a
@@ -104,5 +103,26 @@ export default function ModuleVideo({ video, accent = "var(--coral)" }) {
         </details>
       ) : null}
     </section>
+  );
+}
+
+export default function ModuleVideo({ video, accent = "var(--coral)" }) {
+  const videos = Array.isArray(video) ? video.filter(Boolean) : video ? [video] : [];
+
+  if (!videos.length) return null;
+
+  return (
+    <div style={{ display: "grid", gap: 16 }}>
+      {videos.map((item, index) => (
+        <VideoCard
+          key={item.youtubeId || item.src || item.title}
+          video={item}
+          accent={accent}
+          headingId={`module-video-heading-${index}`}
+          videoNumber={index + 1}
+          totalVideos={videos.length}
+        />
+      ))}
+    </div>
   );
 }

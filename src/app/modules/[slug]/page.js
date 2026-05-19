@@ -37,8 +37,7 @@ function HeroCard({ moduleData }) {
           <p className="t-body" style={{ color: "var(--ink-2)", margin: "10px 0 0", maxWidth: 620 }}>
             {moduleData.description}
           </p>
-          <p className="t-small" style={{ color: "var(--ink-3)", margin: "8px 0 0", maxWidth: 620 }}>
-            Plain-English, with a real example you can practice on.
+          <p className="t-small" style={{ color: "var(--ink-3)", margin: "8px 0 0", maxWidth: 620 }}>  
           </p>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 16 }}>
             <span className="pill pill-coral">{moduleData.minutes} min</span>
