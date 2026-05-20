@@ -12,35 +12,24 @@ export default function Header() {
         borderBottom: "1px solid var(--hairline)",
       }}
     >
-      <Link
-        href="/"
-        aria-label="Cyber Safety Hub home"
-        style={{ display: "inline-flex", alignItems: "center", gap: 10 }}
-      >
-        <div
-          style={{
-            width: 32,
-            height: 32,
-            borderRadius: 8,
-            background: "var(--ink)",
-            display: "grid",
-            placeItems: "center",
-          }}
-          aria-hidden="true"
-        >
-          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
-            <path
-              d="M16 6 a6 6 0 1 0 0 8 H10"
-              stroke="white"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-            />
-          </svg>
-        </div>
-        <div style={{ fontSize: 14, fontWeight: 700, letterSpacing: "-0.01em" }}>
-          Cyber Safety Hub
-        </div>
-      </Link>
+   <Link
+     href="/"
+     aria-label="Cyber Safety Hub home"
+     style={{ display: "inline-flex", alignItems: "center", gap: 10 }}
+    >
+       <img
+         src="/Logo.png"
+         alt=""
+         width={32}
+         height={32}
+         style={{ objectFit: "contain", flexShrink: 0 }}
+       />
+      <div style={{ fontSize: 14, fontWeight: 700, letterSpacing: "-0.01em" }}>
+        Cyber Safety Hub
+      </div>
+   </Link>
+      
+     
     </header>
   );
 }

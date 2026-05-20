@@ -20,7 +20,7 @@ const QUICK_ACTIONS = [
     tint: "var(--cat-grooming)",
     soft: "var(--cat-grooming-soft)",
     title: "Start a safety conversation",
-    body: "Conversation cards designed by youth workers.",
+    body: "Conversation cards based on eSafety Guidance.",
   },
   {
     href: "/privacy-guides",

@@ -38,17 +38,14 @@ export default function DesktopSidebar() {
       }}
     >
       <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, padding: "4px 8px", textDecoration: "none", color: "inherit" }}>
-        <div
-          style={{
-            width: 36, height: 36, borderRadius: 8, background: "var(--ink)",
-            display: "grid", placeItems: "center", flexShrink: 0,
-          }}
-          aria-hidden="true"
-        >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <path d="M16 6 a6 6 0 1 0 0 8 H10" stroke="white" strokeWidth="2.4" strokeLinecap="round" />
-          </svg>
-        </div>
+        <img
+          src="/Logo.png"
+          alt=""
+          width={36}
+          height={36}
+          style={{ objectFit: "contain", flexShrink: 0 }}
+        />
+        
         <div>
           <div style={{ fontSize: 11, color: "var(--ink-3)", fontWeight: 600, letterSpacing: "0.04em" }}>
             GRIFFITH UNIVERSITY

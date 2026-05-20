@@ -10,7 +10,7 @@ export default function ConversationsPage() {
     <div style={{ padding: "20px 16px 36px", maxWidth: 1100, margin: "0 auto" }}>
       <section aria-labelledby="conversation-page-title" style={{ maxWidth: 760 }}>
         <p className="t-micro" style={{ color: "var(--cat-scams)", margin: 0, marginBottom: 8 }}>
-          FOR PARENTS · WRITTEN BY YOUTH WORKERS
+          FOR PARENTS · BASED ON eSafety Guidance
         </p>
         <h1 id="conversation-page-title" className="t-display-l" style={{ margin: 0, maxWidth: 560 }}>
           One question at a time.
