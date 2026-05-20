@@ -56,28 +56,7 @@ export default function FamilyPlanPage() {
           </p>
           <PlanActions />
         </section>
-
-        <section
-          className="card print-card"
-          aria-labelledby="privacy-notice-title"
-          style={{
-            marginTop: 18,
-            padding: 18,
-            background: "var(--teal-50)",
-            borderColor: "var(--teal-100)",
-          }}
-        >
-          <div className="t-micro" style={{ color: "var(--teal-700)", marginBottom: 6 }}>
-            NO DATA COLLECTION
-          </div>
-          <h2 id="privacy-notice-title" className="t-h3" style={{ margin: 0 }}>
-            Keep personal details offline.
-          </h2>
-          <p style={{ color: "var(--ink-2)", margin: "8px 0 0", maxWidth: 820 }}>
-            The previous family-plan idea asked for household details. This updated version removes the form completely so the website does not collect family information. The PDF is a blank template only.
-          </p>
-        </section>
-
+       
         <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_0.8fr]" style={{ gap: 18, marginTop: 24 }}>
           <section aria-labelledby="steps-title">
             <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "end", marginBottom: 12 }}>
